@@ -1,12 +1,18 @@
-# 合成舊資料匯入測試店家
+# SuperCar 模擬店家資料產生器
 
-本工具建立全為虛構的店家資料，用於測試匯入 SuperCar（賺錢高手）資料的流程。SuperCar、賺錢高手為其權利人之商標，本軟體與其無任何關係。預設 seed `2502026`：3,000 位客戶、3,500 輛車、25,000 張 RCARFIX 工單、20,000 筆零件、1,200 個維修項目及六組搭配零件。日期覆蓋 2018–2025，含民國與西元格式。DBF 以 cp950 寫入；MDB 由 Jackcess 4.0.5 建立。
+`--shop` 產生 30 位客戶、40 台車、100 張工單、150 種零件及 60 個維修項目的精簡模擬資料。資料日期覆蓋 2024–2026；DBF 以 CP950 寫入，MDB 由 Jackcess 4.0.5 建立。
 
 ```bash
-python3 tools/synthetic-supercar/generate.py ./synthetic \
-  --seed 2502026 \
-  --jdk ./deps/jdk-root/usr/lib/jvm/java-21-openjdk-amd64 \
-  --jars ./deps
+python3 tools/synthetic-supercar/generate.py /path/to/synthetic --shop \
+  --jdk /path/to/jdk-21 --jars /path/to/jars
 ```
 
-`--customers`、`--vehicles`、`--orders`、`--parts`、`--services` 可縮小規模。JDK 與 jar 由執行者自行提供；輸出檔不進版控。測試用小型 MDB／DBF 夾具是 `ExpertCar.Tests/Fixtures/supercar-v02.zip`。
+預設模式保留原有大量資料產生流程：3,000 位客戶、3,500 台車、25,000 張工單、20,000 種零件、1,200 個維修項目。此模式供內部負載驗證使用。
+
+```bash
+python3 tools/synthetic-supercar/generate.py /path/to/synthetic \
+  --seed 2502026 \
+  --jdk /path/to/jdk-21 --jars /path/to/jars
+```
+
+預設模式可用 `--customers`、`--vehicles`、`--orders`、`--parts`、`--services` 調整份量。所需 JDK 與 jar 請依本機環境指定路徑；輸出檔不進版控。
